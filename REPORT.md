@@ -17,9 +17,9 @@ Student: 202310816
 
 ## 2. Which level gave feedback fastest? Which was slowest? Times you saw.
 
-Unit tests: ___ seconds (from the Actions log, job `unit-tests`)
-API tests: ___ seconds (from the Actions log, job `api-tests`)
-Fastest: ___   Slowest: ___   Why: ___
+Unit tests: 25 seconds (from the Actions log, job `unit-tests`)
+API tests: 27 seconds (from the Actions log, job `api-tests`)
+Fastest: unit tests  Slowest: api tests  Why: API tests must start the whole Spring Boot application and wait about 14 seconds until it responds on port 8080, while unit tests need no running server.
 
 ## 3. Why do the UI tests run last, and what would happen if the order were reversed?
 
@@ -37,11 +37,11 @@ that hides the real cause.
 
 ## 5. One test that was flaky or failed for a reason you did not expect. What caused it?
 
-___
+After the intentional break, my fix commit failed with "unclosed string literal" in OrderController.java because I deleted a closing quote while editing the file by hand. The unit-tests job failed at compile time, so api-tests never started. I corrected the line and the pipeline turned green. Earlier, a command pasted into CMD failed with "No plugin found for prefix 'test'" and typing it by hand fixed it.
 
 ## Links
 
-- GitHub repository: ___
-- Red run (intentional failure): ___
-- Green run (latest): ___
-- Merged Pull Request: ___
+- GitHub repository: https://github.com/adnan541gdth/order-app-test
+- Red run (intentional failure): https://github.com/adnan541gdth/order-app-test/actions/runs/50402094998
+- Green run (latest): https://github.com/adnan541gdth/order-app-test/actions
+- Merged Pull Request: https://github.com/adnan541gdth/order-app-test/pull/1
